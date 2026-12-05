@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Treasure Vault</title><style>
+:root{color-scheme:dark;--ink:#f4e7cb;--muted:#ab9d84;--line:#554632;--gold:#e9bc68}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#34352c 0,#171e20 48%,#101516 100%);color:var(--ink);font-family:system-ui,sans-serif;min-height:100vh}main{max-width:580px;margin:auto;padding:18px 14px 30px}header{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-family:Georgia,serif;letter-spacing:.035em;font-size:clamp(26px,6vw,38px);margin:0;color:#f4d99f}small,.muted{color:var(--muted)}.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #ffe2a0;outline-offset:2px}.control{border:1px solid var(--line);background:#29302c;border-radius:8px;padding:9px 13px;font-weight:600;font-size:13px}.control:hover{background:#394238}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 10px}.stat{border:1px solid var(--line);border-radius:9px;background:#202723;padding:9px 3px;text-align:center}.stat b{display:block;font-size:clamp(19px,5vw,28px);font-variant-numeric:tabular-nums;line-height:1.2;color:#f3d194}.stat small{font-size:10px;text-transform:uppercase;letter-spacing:.07em}.stat:first-child{background:#3d3323;border-color:#92703d}.stat.danger b{color:#ff8f83}.board-wrap{position:relative;padding:7px;border:1px solid #826845;border-radius:13px;background:linear-gradient(145deg,#57442f,#262b25 70%);box-shadow:0 14px 40px #0007}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;touch-action:none;user-select:none}.tile{aspect-ratio:1;border:1px solid #485047;border-radius:6px;background:linear-gradient(155deg,#303b36,#1d2827);padding:0;position:relative;display:grid;place-items:center;min-width:0;transition:background .16s,opacity .20s,transform .20s}.tile:nth-child(2n){background:linear-gradient(155deg,#293632,#202b29)}.tile svg{width:85%;height:85%;filter:drop-shadow(0 2px 1px #0008);pointer-events:none}.tile.selected{outline:2px solid #ffe6a8;outline-offset:-2px;background:#625339;z-index:1}.tile.hint{outline:2px dashed #e8c87e;outline-offset:-3px}.tile.matched{background:#8d7040;transform:scale(.88);opacity:.65}.tile.empty{opacity:.25}.tile.vault{background:#342f25;border-color:#9a7940}.tile:disabled{cursor:default}.status{min-height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#ddc9a4;margin:5px 0}.status.good{color:#a9e3a7}.status.bad{color:#ffb0a0}.actions{display:flex;gap:8px;justify-content:center}.actions button{flex:1;min-width:0;padding-inline:7px}.rules{margin:16px 0 0;border-top:1px solid #514734;padding-top:13px}.rules h2{font-size:13px;margin:0 0 9px;color:#e9c78b}.legend{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center}.legend svg{display:block;width:100%;max-width:43px;margin:auto}.legend small{display:block;font-size:9px;line-height:1.3}.ruletext{font-size:12px;color:#bdb09a;line-height:1.6;margin:12px 0 0}.overlay{position:absolute;inset:7px;display:grid;place-items:center;background:#131c1be8;border-radius:8px;z-index:5;text-align:center;padding:20px}.overlay[hidden]{display:none}.overlay h2{font-family:Georgia,serif;font-size:32px;color:#f3d194;margin:0 0 12px}.overlay .final{font-size:42px;color:#f3d194;font-weight:700}.overlay p{color:#c3b49a}.overlay button{background:#d6ac62;color:#201c16;border:0;margin-top:12px;padding:12px 22px;border-radius:8px;font-weight:700}.footer{font-size:11px;color:#998d78;text-align:center;margin-top:15px}@media(max-width:380px){main{padding:12px 8px}.board{gap:2px}.tile{border-radius:4px}.legend small{font-size:8px}}
+
+.reward{position:absolute;z-index:4;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:96%;text-align:center;color:#ffedb0;text-shadow:0 2px 3px #1a160e,0 0 15px #d99d42;background:#201d16e8;border:1px solid #d4ad65;border-radius:12px;padding:9px 16px;box-shadow:0 3px 18px #0009;font-family:Georgia,serif;font-weight:bold;font-size:clamp(20px,5vw,32px);letter-spacing:.04em;opacity:0;visibility:hidden}
+.reward small{display:block;color:#ead6a9;font:600 12px system-ui,sans-serif;letter-spacing:.03em;margin-top:3px}.reward.free{color:#d9f3ca;border-color:#9abf83;text-shadow:0 2px 3px #152015,0 0 10px #6e9e64}.reward.extra{color:#ffe18a;border-color:#ffda7f}.reward.show{visibility:visible;animation:reward-pop .88s ease-out both}.stat.rewarded{animation:turn-pop .55s ease-out}.stat.rewarded.extra-turn{animation:turn-gold .65s ease-out}
+@keyframes reward-pop{0%{opacity:0;transform:translate(-50%,-40%) scale(.82)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}28%,72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-72%) scale(.98)}}
+@keyframes turn-pop{0%,100%{transform:scale(1)}35%{transform:scale(1.08);box-shadow:0 0 14px #a9e3a799;border-color:#a9e3a7}}@keyframes turn-gold{0%,100%{transform:scale(1)}35%{transform:scale(1.12);box-shadow:0 0 20px #ffd36bb0;border-color:#ffd36b;background:#66502b}}
+@media(prefers-reduced-motion:reduce){.reward.show{animation:reward-still .88s linear both}.stat.rewarded,.stat.rewarded.extra-turn{animation:none}}@keyframes reward-still{0%,85%{opacity:1}100%{opacity:0}}
+</style></head><body><main><header><div><div class="kicker">An endless match & merge puzzle</div><h1>Treasure Vault</h1></div><button class="control" id="new">New game</button></header><div class="stats"><div class="stat" id="turnstat"><b id="turns">8</b><small>Turns left</small></div><div class="stat"><b id="score">0</b><small>Loot score</small></div><div class="stat"><b id="moves">0</b><small>Moves</small></div><div class="stat"><b id="best">0</b><small>Best score</small></div></div><div class="board-wrap"><div class="board" id="board" aria-label="Treasure board"></div><div class="reward" id="reward" aria-hidden="true"><span id="rewardtitle"></span><small id="rewarddetail"></small></div><div class="overlay" id="over" hidden><div><h2>Hunt complete</h2><div class="final" id="finalscore"></div><p id="summary"></p><button id="again">Play again</button></div></div></div><div class="status" id="status" role="status">Swap adjacent treasures to begin.</div><div class="actions"><button class="control" id="hint">Show a move</button><button class="control" id="sound" type="button" aria-pressed="true">Sound: On</button></div><section class="rules"><h2>Treasure ladder</h2><div class="legend" id="legend"></div><p class="ruletext"><b>3:</b> −1 turn · <b>4:</b> free move · <b>5+:</b> +1 turn. Connected matching lines (including T, L and cross shapes) count as one match. Each match merges into the next treasure tier. Cascades count; only the largest match per move determines the turn bonus. Vaults cannot be swapped or matched, but can fall. Score is the total value of your final board.</p></section><div class="footer">v1.0 · Original standalone game · Offline · No currency, timers or purchases</div></main>
+<script>
+const N=8, L=N*N, names=['Copper','Silver','Gold','Pouch','Wood chest','Jade chest','Ruby chest','Vault'], points=[1,3,10,32,100,320,1000,3200];
+function spawn(rng=Math.random){const x=rng();return x<.35?0:x<.65?1:x<.90?2:3;}
+function swap(b,a,c){[b[a],b[c]]=[b[c],b[a]];}
+function adjacent(a,b){return Math.abs((a%N)-(b%N))+Math.abs(Math.floor(a/N)-Math.floor(b/N))===1;}
+function runs(b){let out=[];for(let axis=0;axis<2;axis++)for(let line=0;line<N;line++){let p=0;while(p<N){let idx=axis? p*N+line:line*N+p, v=b[idx], end=p+1;while(end<N&&b[axis?end*N+line:line*N+end]===v)end++;if(v>=0&&v<7&&end-p>=3)out.push(Array.from({length:end-p},(_,i)=>axis?(p+i)*N+line:line*N+p+i));p=end;}}return out;}
+function groups(rs){let out=[];for(const r of rs){const cells=new Set(r);let joined=true;while(joined){joined=false;for(let i=out.length-1;i>=0;i--){if([...out[i].cells].some(x=>cells.has(x))){for(const x of out[i].cells)cells.add(x);out.splice(i,1);joined=true;}}}out.push({cells,len:cells.size});}return out;}
+function matchSize(rs){return Math.max(0,...groups(rs).map(g=>g.len));}
+function turnDelta(size){return size>=5?1:size===4?0:-1;}
+function merge(b,rs,preferred=[]){let max=0;for(const g of groups(rs)){max=Math.max(max,g.len);let cells=[...g.cells], v=b[cells[0]], at=preferred.find(i=>g.cells.has(i));if(at===undefined){let cross=cells.find(i=>rs.filter(r=>r.includes(i)).length>1);at=cross??cells.slice().sort((a,c)=>a-c)[Math.floor(cells.length/2)];}for(const i of cells)b[i]=-1;b[at]=v+1;}return max;}
+function fall(b,rng=Math.random){for(let c=0;c<N;c++){let w=N-1;for(let r=N-1;r>=0;r--){let v=b[r*N+c];if(v>=0)b[w--*N+c]=v;}while(w>=0)b[w--*N+c]=spawn(rng);}}
+function options(b){let out=[];for(let a=0;a<L;a++){if(b[a]<0||b[a]===7)continue;for(const c of [a%N<N-1?a+1:-1,a+N<L?a+N:-1]){if(c<0||b[c]<0||b[c]===7||b[c]===b[a])continue;swap(b,a,c);const rs=runs(b);swap(b,a,c);if(rs.length)out.push({a,c,len:matchSize(rs)});}}return out;}
+function fresh(rng=Math.random){for(let attempt=0;attempt<100;attempt++){let b=[];for(let i=0;i<L;i++){let v;do{v=spawn(rng);}while((i%N>=2&&b[i-1]===v&&b[i-2]===v)||(i>=2*N&&b[i-N]===v&&b[i-2*N]===v));b.push(v);}if(options(b).length)return b;}throw Error('No playable board');}
+function reshuffle(b,rng=Math.random){const ids=b.map((v,i)=>v<7?i:-1).filter(i=>i>=0), vals=ids.map(i=>b[i]);for(let t=0;t<1000;t++){for(let j=vals.length-1;j>0;j--){let k=Math.floor(rng()*(j+1));swap(vals,j,k);}let trial=b.slice();ids.forEach((i,j)=>trial[i]=vals[j]);if(!runs(trial).length&&options(trial).length){b.splice(0,L,...trial);return true;}}return false;}
+function value(b){return b.reduce((s,v)=>s+(points[v]||0),0);}
+function icon(v){if(v<0)return '';const cols=[['#b56a38','#e8a66b','#754020'],['#9caab4','#e4edf0','#54636f'],['#e3ad35','#ffe396','#92621c']];let body;if(v<3){let [a,c,d]=cols[v];body=`<circle cx="25" cy="25" r="19" fill="${d}" stroke="#1d1e1a" stroke-width="1.4"/><circle cx="25" cy="23" r="17" fill="${a}" stroke="${c}" stroke-width="2"/><circle cx="25" cy="23" r="12.5" fill="none" stroke="${d}" stroke-width="1.5"/><path d="M25 13l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${c}" stroke="${d}" stroke-width=".8"/><path d="M13 17q4-7 12-7" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`;}else if(v===3){body='<path d="M17 6h16l-4 10c9 5 15 15 13 22-2 8-32 8-34 0-2-7 4-17 13-22z" fill="#aa7841" stroke="#4d3523" stroke-width="2"/><path d="M17 6l6 8h5l5-8M18 17h14" fill="none" stroke="#e9c384" stroke-width="2.8" stroke-linecap="round"/><path d="M14 33q-1-8 7-13" fill="none" stroke="#d6a65f" stroke-width="2"/><circle cx="25" cy="32" r="6" fill="#e7b952" stroke="#72501c"/><path d="M25 28v8m-3-6h5" stroke="#8d5d20" stroke-width="1.5"/>';}else{const palette=[['#85583c','#bb8451','#d9ad67'],['#267e65','#4ca98a','#b7d494'],['#a13b4b','#db6470','#efbc75'],['#bf8a2e','#f0c766','#fff0ae']][v-4];let [a,c,d]=palette;body=`<path d="M5 22Q5 9 16 8h18q11 1 11 14v16q0 3-3 3H8q-3 0-3-3z" fill="${a}" stroke="#171d1b" stroke-width="2"/><path d="M5 22Q5 9 16 8h18q11 1 11 14z" fill="${c}" stroke="${d}" stroke-width="1.4"/><path d="M6 24h38M12 10v30M38 10v30M6 36h38" stroke="${d}" stroke-width="2.7" fill="none"/><rect x="20" y="20" width="10" height="13" rx="2" fill="${d}" stroke="#5c4326"/><circle cx="25" cy="25" r="2" fill="#48351f"/><path d="M25 26v4" stroke="#48351f" stroke-width="1.6"/>${v===7?'<path d="M25 2l4 6-4 5-4-5z" fill="#fceaaa" stroke="#7a5a2c"/><path d="M2 19l4 4-4 4m46-8-4 4 4 4" fill="none" stroke="#fff1ba" stroke-width="2"/>':''}`;}return `<svg viewBox="0 0 50 50" aria-hidden="true">${body}</svg>`;}
+// Original procedural sound effects; no audio files or network requests.
+const audio = (()=>{
+  let enabled=true, ctx=null, master=null, coinHits=[];
+  try { enabled=localStorage.getItem('treasureVaultSound')!=='off'; } catch {}
+  function ready(){
+    if(!enabled)return false;
+    try {
+      if(!ctx){
+        const Audio=window.AudioContext||window.webkitAudioContext;
+        if(!Audio)return false;
+        ctx=new Audio();master=ctx.createGain();master.gain.value=.32;master.connect(ctx.destination);
+      }
+      if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
+      return ctx.state!=='closed';
+    } catch {return false;}
+  }
+  function tone(freq, delay, length, volume, type='sine', endFreq=freq){
+    const t=ctx.currentTime+delay, o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    if(endFreq!==freq)o.frequency.exponentialRampToValueAtTime(endFreq,t+length);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(volume,t+Math.min(.008,length*.2));
+    g.gain.exponentialRampToValueAtTime(.0001,t+length);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+length+.015);
+    o.onended=()=>{o.disconnect();g.disconnect();};
+  }
+  // A struck coin: short, slightly inharmonic metallic partials.
+  function coin(freq, delay=0, volume=.16){
+    tone(freq,delay,.16,volume,'sine',freq*.985);
+    tone(freq*2.37,delay,.095,volume*.32);
+    tone(freq*3.83,delay,.045,volume*.15);
+  }
+  // Coin-on-coin impact model: broadband contact transient plus rapidly
+  // decaying, inharmonic metal vibration. No musical pitch sequence.
+  function makeCoinHit(){
+    const rate=ctx.sampleRate, n=Math.ceil(rate*.19);
+    const buf=ctx.createBuffer(1,n,rate), out=buf.getChannelData(0);
+    const modes=[ [1650,.13,.011], [2860,.30,.026], [4180,.52,.043],
+      [5430,.34,.024], [7130,.22,.012], [9200,.12,.006] ];
+    const scale=.86+Math.random()*.29;
+    const partials=modes.map(([f,a,d])=>[f*scale*(.94+Math.random()*.12),a*(.75+Math.random()*.5),d*(.8+Math.random()*.4)]);
+    let prev=0, peak=0;
+    for(let i=0;i<n;i++){
+      const t=i/rate, noise=Math.random()*2-1, click=(noise-prev)*.42*Math.exp(-t/.0015);
+      prev=noise;
+      let x=click;
+      for(const [f,a,d] of partials)if(f<rate*.47)x+=a*Math.sin(2*Math.PI*f*t)*Math.exp(-t/d);
+      x*=Math.min(1,t/.00025)*Math.min(1,(n-i)/(rate*.012));
+      out[i]=x;peak=Math.max(peak,Math.abs(x));
+    }
+    if(peak>0)for(let i=0;i<n;i++)out[i]*=.8/peak;
+    return buf;
+  }
+  function coinClatter(size){
+    if(!coinHits.length)coinHits=Array.from({length:8},makeCoinHit);
+    const count=size>=5?6:size===4?4:3;
+    let delay=0, prev=-1;
+    for(let i=0;i<count;i++){
+      let idx;do{idx=Math.floor(Math.random()*coinHits.length);}while(idx===prev);prev=idx;
+      const src=ctx.createBufferSource(), g=ctx.createGain();
+      src.buffer=coinHits[idx];src.playbackRate.value=.90+Math.random()*.20;
+      g.gain.value=(i===0?.73:.43+Math.random()*.21)*(1-i*.055);
+      src.connect(g);g.connect(master);src.start(ctx.currentTime+delay);
+      src.onended=()=>{src.disconnect();g.disconnect();};
+      delay+=.019+Math.random()*.019;
+    }
+  }
+  function play(kind, {size=3,wave=0}={}){
+    if(!ready())return;
+    try {
+      switch(kind){
+        case 'select': tone(560,0,.045,.10,'triangle',400);break;
+        case 'invalid': tone(185,0,.09,.12,'triangle',120);break;
+        case 'match': {
+          coinClatter(size);
+          break;
+        }
+        case 'free':
+          tone(659.25,.12,.13,.12,'sine');tone(880,.20,.18,.11,'sine');break;
+        case 'extra':
+          tone(659.25,.12,.13,.13,'sine');tone(880,.19,.14,.12,'sine');tone(1318.51,.26,.24,.13,'sine');break;
+        case 'vault':
+          [523.25,659.25,783.99,1046.5].forEach((f,i)=>coin(f,.08*i,.14));
+          break;
+        case 'finish':
+          [523.25,392,261.63].forEach((f,i)=>tone(f,.10*i,.28,.10,'triangle'));
+          break;
+        case 'hint': tone(880,0,.10,.08);tone(1108.73,.08,.12,.08);break;
+        case 'new': coin(523.25,0,.13);coin(783.99,.08,.12);break;
+      }
+    }catch{} // Audio failure must never interrupt a move.
+  }
+  function toggle(){
+    enabled=!enabled;
+    try{localStorage.setItem('treasureVaultSound',enabled?'on':'off');}catch{}
+    if(master&&ctx&&ctx.state!=='closed'){
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(enabled?.32:0,ctx.currentTime,.008);
+    }
+    if(enabled)play('select');
+    return enabled;
+  }
+  return {play,toggle,get enabled(){return enabled;}};
+})();
+// UI
+const $=id=>document.getElementById(id);const START_TURNS=8;let board=[],turns=START_TURNS,moves=0,best=0,selected=-1,busy=false,ended=false,hints=[],epoch=0;try{best=Number(localStorage.getItem('treasureVaultBestV10')||0);}catch{};
+const buttons=[];for(let i=0;i<L;i++){const el=document.createElement('button');el.className='tile';el.type='button';el.dataset.i=i;el.addEventListener('click',()=>tap(i));$('board').append(el);buttons.push(el);}
+$('legend').innerHTML=names.map((n,i)=>`<div>${icon(i)}<small>${n}<br>${points[i]}</small></div>`).join('');
+function message(s,type=''){ $('status').textContent=s;$('status').className='status '+type; }
+function render(mark=[]){$('turns').textContent=turns;$('moves').textContent=moves;$('score').textContent=value(board).toLocaleString();$('best').textContent=best.toLocaleString();$('turnstat').classList.toggle('danger',turns<=3);for(let i=0;i<L;i++){let v=board[i],e=buttons[i];e.innerHTML=icon(v);e.className='tile'+(v===7?' vault':'')+(v<0?' empty':'')+(i===selected?' selected':'')+(hints.includes(i)?' hint':'')+(mark.includes(i)?' matched':'');e.setAttribute('aria-label',`${names[v]||'Empty'}, row ${Math.floor(i/N)+1}, column ${i%N+1}`);e.disabled=busy||ended;}$('hint').disabled=busy||ended;}
+function showReward(size){
+  const el=$('reward'), extra=size>=5;
+  $('rewardtitle').textContent=extra?'EXTRA TURN!':'FREE MOVE!';
+  $('rewarddetail').textContent=extra?'5+ matched · +1 turn':'4 matched · No turn spent';
+  el.className='reward '+(extra?'extra':'free');void el.offsetWidth;el.classList.add('show');
+  message(extra?'Extra turn earned!':'Free move earned!','good');audio.play(extra?'extra':'free');
+}
+function pulseTurn(size){const el=$('turnstat');el.classList.remove('rewarded','extra-turn');void el.offsetWidth;el.classList.add('rewarded');if(size>=5)el.classList.add('extra-turn');}
+function reset(){epoch++;$('reward').className='reward';$('turnstat').classList.remove('rewarded','extra-turn');board=fresh();turns=START_TURNS;moves=0;selected=-1;busy=false;ended=false;hints=[];$('over').hidden=true;render();message('Swap adjacent treasures to begin.');}
+function finish(reason){ended=true;audio.play('finish');const s=value(board);if(s>best){best=s;try{localStorage.setItem('treasureVaultBestV10',String(best));}catch{}}$('finalscore').textContent=s.toLocaleString()+' points';$('summary').textContent=`${moves} moves · ${board.filter(v=>v===7).length} vaults · ${reason}`;$('over').hidden=false;render();}
+// 75% playback speed = 4/3 of the original animation durations.
+const ANIMATION_SPEED=.75;
+const wait=ms=>new Promise(r=>setTimeout(r,Math.round(ms/ANIMATION_SPEED)));
+async function play(a,c){if(busy||ended||!adjacent(a,c)||board[a]===7||board[c]===7)return;hints=[];selected=-1;swap(board,a,c);let rs=runs(board);if(!rs.length){swap(board,a,c);render();audio.play('invalid');message('That swap makes no match.','bad');return;}busy=true;const token=epoch;let max=0,cascades=0,prefer=[c,a];$('reward').className='reward';$('turnstat').classList.remove('rewarded','extra-turn');while(true){if(rs.length){const size=matchSize(rs);audio.play('match',{size,wave:cascades});render(rs.flat());if((size>=5&&max<5)||(size===4&&max<4))showReward(size);await wait(125);if(epoch!==token)return;const createsVault=rs.some(r=>board[r[0]]===6);max=Math.max(max,merge(board,rs,prefer));if(createsVault)audio.play('vault');cascades++;prefer=[];render();await wait(85);if(epoch!==token)return;rs=runs(board);if(rs.length)continue;}fall(board);render();await wait(100);if(epoch!==token)return;rs=runs(board);if(!rs.length)break;}moves++;turns+=turnDelta(max);let text=max>=5?'Match 5+! +1 turn':max===4?'Match 4! Free move':'Match 3 · −1 turn';if(cascades>1)text+=` · ${cascades} cascade waves`;busy=false;render();if(max>=4)pulseTurn(max);message(text,max>=4?'good':'');if(turns<=0){finish('Out of turns');return;}if(!options(board).length){if(reshuffle(board)){render();message(text+' · Board reshuffled','good');}else finish('Board locked');}}
+function tap(i){if(busy||ended)return;if(board[i]===7){selected=-1;render();audio.play('invalid');message('Vaults cannot be moved.','bad');return;}hints=[];if(selected===i){selected=-1;render();return;}if(selected>=0&&adjacent(selected,i)){play(selected,i);return;}selected=i;render();audio.play('select');}
+let gesture=null, suppress=0;$('board').addEventListener('pointerdown',e=>{let el=e.target.closest('.tile');if(el&&!busy&&!ended){gesture={i:+el.dataset.i,x:e.clientX,y:e.clientY};}});window.addEventListener('pointerup',e=>{if(!gesture)return;let {i,x,y}=gesture;gesture=null;let dx=e.clientX-x,dy=e.clientY-y;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;let c=Math.abs(dx)>Math.abs(dy)?i+Math.sign(dx):i+Math.sign(dy)*N;if(c>=0&&c<L&&adjacent(i,c)){suppress=Date.now()+350;play(i,c);}});window.addEventListener('pointercancel',()=>gesture=null);$('board').addEventListener('click',e=>{if(Date.now()<suppress){e.stopImmediatePropagation();e.preventDefault();}},true);
+$('hint').onclick=()=>{let os=options(board).sort((a,b)=>b.len-a.len||a.a-b.a);if(os.length){hints=[os[0].a,os[0].c];selected=-1;render();message(`Suggested match: ${os[0].len} connected tiles`,'good');audio.play('hint');}};function newGame(){reset();audio.play('new');}
+$('new').onclick=newGame;$('again').onclick=newGame;
+function renderSound(){const b=$('sound');b.textContent=`Sound: ${audio.enabled?'On':'Off'}`;b.setAttribute('aria-pressed',String(audio.enabled));}
+$('sound').onclick=()=>{audio.toggle();renderSound();};renderSound();reset();
+</script></body></html>
